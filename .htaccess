@@ -1,0 +1,6 @@
+RewriteEngine On
+
+# Allow access to all files
+<FilesMatch ".*">
+    Require all granted
+</FilesMatch>

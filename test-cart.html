@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Cart</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body style="padding: 20px; font-family: Arial;">
+    <h2>Test Add to Cart</h2>
+    
+    <button id="btnAdd" style="padding: 10px 20px; background: #A2CB8B; color: white; border: none; cursor: pointer;">
+        Add Product ID 2 to Cart
+    </button>
+    
+    <button id="btnView" style="padding: 10px 20px; background: #333; color: white; border: none; cursor: pointer;">
+        View Cart Page
+    </button>
+    
+    <div id="result" style="margin-top: 20px; padding: 15px; background: #f5f5f5; border: 1px solid #ddd;"></div>
+    
+    <script>
+    $(document).ready(function() {
+        $('#btnAdd').click(function() {
+            $('#result').html('Adding...');
+            
+            $.ajax({
+                url: 'ajax/add-to-cart.php',
+                type: 'POST',
+                data: {
+                    product_id: 2,
+                    quantity: 1
+                },
+                success: function(data) {
+                    $('#result').html('<b>Result:</b><br>' + data);
+                },
+                error: function(xhr) {
+                    $('#result').html('<b>Error:</b> ' + xhr.status + ' ' + xhr.statusText);
+                }
+            });
+        });
+        
+        $('#btnView').click(function() {
+            window.location.href = 'cart.php';
+        });
+    });
+    </script>
+</body>
+</html>

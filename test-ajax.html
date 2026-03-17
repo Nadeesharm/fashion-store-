@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Add to Cart</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        #result { margin-top:20px; padding:15px; background:#e8f5e9; border:1px solid #4caf50; }
+    </style>
+</head>
+<body>
+    <h2>Test Add to Cart(purpose only test)</h2>
+    
+    <button id="btnAdd2" style="padding:10px 20px; margin:5px;">Add Product ID 2</button>
+    <button id="btnAdd6" style="padding:10px 20px; margin:5px;">Add Product ID 6</button>
+    <button id="btnCheck" style="padding:10px 20px; margin:5px;">Check Cart Count</button>
+    
+    <div id="result"></div>
+    
+    <script>
+    $(document).ready(function() {
+        $('#btnAdd2').click(function() {
+            $('#result').html('Adding product 2...');
+            $.post('ajax/add-to-cart.php', {product_id: 2, quantity: 1}, function(data) {
+                $('#result').html('<b>Response:</b><br>' + data);
+            });
+        });
+        
+        $('#btnAdd6').click(function() {
+            $('#result').html('Adding product 6...');
+            $.post('ajax/add-to-cart.php', {product_id: 6, quantity: 1}, function(data) {
+                $('#result').html('<b>Response:</b><br>' + data);
+            });
+        });
+        
+        $('#btnCheck').click(function() {
+            $('#result').html('Checking...');
+            $.get('ajax/get-cart-count.php', function(data) {
+                $('#result').html('<b>Cart Count:</b><br>' + data);
+            });
+        });
+    });
+    </script>
+</body>
+</html>
